@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>إنشاء حساب</title>
+</head>
+<body>
+
+<h2>إنشاء حساب جديد</h2>
+
+<form onsubmit="signup(event)">
+    <label>اسم المستخدم:</label><br>
+    <input type="text" id="username" required><br><br>
+
+    <label>البريد الإلكتروني:</label><br>
+    <input type="email" id="email" required><br><br>
+
+    <label>كلمة المرور:</label><br>
+    <input type="password" id="password" required><br><br>
+
+    <button type="submit">إنشاء حساب</button>
+</form>
+
+<p>
+    لديك حساب؟
+    <a href="index.html">تسجيل الدخول</a>
+</p>
+
+<script>
+function signup(event) {
+    event.preventDefault();
+
+    let username = document.getElementById("username").value;
+    let email = document.getElementById("email").value;
+    let password = document.getElementById("password").value;
+
+    let user = {
+        username: username,
+        email: email,
+        password: password
+    };
+  
+const firebaseConfig = {
+  apiKey: "AIzaSyACgvJ1eJlrMPioNx8dDkMDVWEJFLASv-k",
+  authDomain: "weam-login.firebaseapp.com",
+  projectId: "weam-login",
+  storageBucket: "weam-login.firebasestorage.app",
+  messagingSenderId: "267125296734",
+  appId: "1:267125296734:web:3dae311079ae4e8851aecf",
+  measurementId: "G-WPY3KG4RD9"
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const analytics = getAnalytics(app);
+    }
+
+    localStorage.setItem(email, JSON.stringify(user));
+    alert("تم إنشاء الحساب بنجاح");
+
+    window.location.href = "index.html";
+
+</script>
+
+</body>
+</html>
